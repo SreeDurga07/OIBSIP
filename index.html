@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Subah Coffee Roasters — Small-Batch Indian Specialty Coffee</title>
+  <meta
+    name="description"
+    content="Thoughtfully sourced, slowly roasted, delivered fresh. Direct-trade single-estate Indian specialty coffee roasted in Bengaluru."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- Sticky Navigation Bar -->
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="#top" class="brand" aria-label="Subah Coffee Roasters Home">
+        <svg class="brand-mark" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <circle cx="14" cy="14" r="12" stroke="currentColor" stroke-width="1.5" />
+          <path d="M5 17.5C8.5 14 19.5 14 23 17.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+          <circle cx="14" cy="10.5" r="3" fill="currentColor" />
+        </svg>
+        <span class="brand-name">SUBAH</span>
+      </a>
+
+      <nav id="site-nav" class="site-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="#craft" class="nav-link">Craft</a></li>
+          <li><a href="#roasts" class="nav-link">Roasts</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#stories" class="nav-link">Stories</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          class="cart-trigger"
+          id="cart-trigger"
+          aria-label="Open shopping cart"
+          aria-haspopup="dialog"
+          aria-controls="cart-drawer"
+          aria-expanded="false"
+        >
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6 7H20L18.5 15.5H7.5L6 7Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+            <path d="M6 7L5 4H2.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="9" cy="19" r="1.4" fill="currentColor" />
+            <circle cx="17" cy="19" r="1.4" fill="currentColor" />
+          </svg>
+          <span class="cart-label">Cart</span>
+          <span class="cart-count" id="cart-count" aria-live="polite">0</span>
+        </button>
+
+        <a href="#subscribe" class="btn btn--small btn--primary nav-cta">Subscribe</a>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="site-nav"
+        >
+          <svg class="icon-menu" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 7H20M4 12H20M4 17H20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+          <svg class="icon-close" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="eyebrow animate-up">Small-Batch Indian Specialty Coffee</p>
+          <h1 class="hero-title animate-up animate-delay-1">
+            A better morning begins with <em>better coffee.</em>
+          </h1>
+          <p class="hero-lead-line animate-up animate-delay-2">
+            Thoughtfully sourced. Slowly roasted. Delivered fresh.
+          </p>
+          <p class="hero-subtitle animate-up animate-delay-2">
+            Direct-trade Indian estate harvests drum-roasted every Tuesday in
+            Bengaluru and delivered to kitchens across India within 48 hours.
+          </p>
+
+          <div class="hero-actions animate-up animate-delay-3">
+            <a href="#roasts" class="btn btn--primary btn--hero">
+              Explore Roasts
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a href="#craft" class="text-link">Our Roasting Craft</a>
+          </div>
+
+          <dl class="hero-stats animate-up animate-delay-3">
+            <div class="stat-item">
+              <dt class="stat-label">Direct-Trade Estates</dt>
+              <dd class="stat-value">100%</dd>
+            </div>
+            <div class="stat-item">
+              <dt class="stat-label">Roast-to-Dispatch</dt>
+              <dd class="stat-value">48h</dd>
+            </div>
+            <div class="stat-item">
+              <dt class="stat-label">3,200+ Home Brewers</dt>
+              <dd class="stat-value">4.9&#9733;</dd>
+            </div>
+          </dl>
+        </div>
+
+        <figure class="hero-media animate-scale">
+          <div class="hero-image-frame">
+            <div class="hero-floating-badge">
+              <span class="badge-dot" aria-hidden="true"></span>
+              Freshly roasted in Bengaluru
+            </div>
+            <img
+              src="assets/hero-pour-over.jpg"
+              alt="Hot water poured from a matte black gooseneck kettle into a stoneware pour-over dripper in warm morning light"
+              class="hero-image"
+            />
+          </div>
+          <figcaption class="hero-caption">
+            <span class="caption-tag">Featured Harvest</span>
+            <span class="caption-text">Chikmagalur Washed Peaberry &mdash; Sweet jaggery, jasmine, roasted almond</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Origins Editorial Band -->
+    <section class="origin-strip" aria-label="Partner Indian coffee growing regions">
+      <div class="container origin-list">
+        <span>Chikmagalur, Karnataka</span>
+        <span class="origin-dot" aria-hidden="true">&bull;</span>
+        <span>Coorg, Karnataka</span>
+        <span class="origin-dot" aria-hidden="true">&bull;</span>
+        <span>Araku Valley, Andhra</span>
+        <span class="origin-dot" aria-hidden="true">&bull;</span>
+        <span>Wayanad, Kerala</span>
+        <span class="origin-dot" aria-hidden="true">&bull;</span>
+        <span>Nilgiris, Tamil Nadu</span>
+      </div>
+    </section>
+
+    <!-- Content Section 1: Our Craft / Features -->
+    <section id="craft" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">The Subah Standard</p>
+          <h2 class="section-title">Thoughtful craft in every cup.</h2>
+          <p class="section-desc">
+            Great coffee needs no shortcuts. From shade-grown Western Ghats estates
+            to patient drum profiling, every step protects the flavor grown at origin.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-top">
+              <span class="feature-num">01</span>
+              <svg class="feature-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 21C12 21 5 15.8 5 10.5C5 6.91 8.13 4 12 4C15.87 4 19 6.91 19 10.5C19 15.8 12 21 12 21Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+                <circle cx="12" cy="10.5" r="2.5" stroke="currentColor" stroke-width="1.5" />
+              </svg>
+            </div>
+            <h3 class="card-title">Direct-Trade Sourcing</h3>
+            <p class="card-text">
+              We return to the same smallholder estates across Karnataka, Kerala,
+              and Andhra each harvest—paying fair premiums that support soil health.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-top">
+              <span class="feature-num">02</span>
+              <svg class="feature-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.5" />
+                <path d="M12 7V12L15 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3 class="card-title">Small-Batch Drum Roasting</h3>
+            <p class="card-text">
+              Every lot is roasted on a restored 12&nbsp;kg cast-iron drum roaster,
+              allowing gentle heat transfer that highlights jaggery sweetness over bitterness.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-top">
+              <span class="feature-num">03</span>
+              <svg class="feature-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 9.5L12 5L20 9.5V16.5L12 21L4 16.5V9.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+                <path d="M4 9.5L12 14L20 9.5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+                <path d="M12 14V21" stroke="currentColor" stroke-width="1.5" />
+              </svg>
+            </div>
+            <h3 class="card-title">Shipped Within 48 Hours</h3>
+            <p class="card-text">
+              Beans rest briefly, then enter compostable valve bags stamped with
+              their roast date—arriving across India right as their aroma opens up.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Content Section 2: Signature Roasts -->
+    <section id="roasts" class="section section--sand">
+      <div class="container">
+        <div class="section-head section-head--row">
+          <div>
+            <p class="eyebrow">Seasonal Lineup</p>
+            <h2 class="section-title">Signature roasts.</h2>
+          </div>
+          <p class="section-desc section-desc--compact">
+            Choose your preferred grind size and quantity, then add straight to your cart.
+          </p>
+        </div>
+
+        <div class="roasts-grid">
+          <!-- Product 1: Bhor Blend -->
+          <article class="roast-card" data-product-id="bhor-blend" data-product-name="Bhor Blend" data-product-price="549" data-product-img="assets/roast-dawn.jpg">
+            <div class="roast-media">
+              <img
+                src="assets/roast-dawn.jpg"
+                alt="Bhor Blend cream matte coffee bag alongside dried apricots and light-roasted coffee beans"
+                class="roast-image"
+              />
+            </div>
+            <div class="roast-body">
+              <div class="roast-meta">
+                <span class="badge">Light-Medium</span>
+                <span class="roast-origin">Chikmagalur, KA</span>
+              </div>
+              <h3 class="card-title">Bhor Blend</h3>
+
+              <div class="roast-level" aria-label="Roast level 2 out of 5, light-medium">
+                <span class="roast-level-label">Roast</span>
+                <span class="roast-pips" aria-hidden="true">
+                  <span class="pip is-filled"></span>
+                  <span class="pip is-filled"></span>
+                  <span class="pip"></span>
+                  <span class="pip"></span>
+                  <span class="pip"></span>
+                </span>
+                <span class="roast-level-text">2 / 5</span>
+              </div>
+
+              <p class="card-text">
+                Bright and silky with a delicate floral finish designed for slow
+                morning pour-over and French press brews.
+              </p>
+              <ul class="notes-list" aria-label="Tasting notes">
+                <li>Honey</li>
+                <li>Bergamot</li>
+                <li>Apricot</li>
+              </ul>
+
+              <div class="product-options">
+                <div class="option-group option-group--grind">
+                  <label for="grind-bhor" class="option-label">Grind Size</label>
+                  <select id="grind-bhor" class="option-select">
+                    <option value="Whole Bean">Whole Bean</option>
+                    <option value="Fine">Fine (Espresso / Filter)</option>
+                    <option value="Medium">Medium (Pour-Over / Drip)</option>
+                    <option value="Coarse">Coarse (French Press)</option>
+                  </select>
+                </div>
+
+                <div class="option-group">
+                  <span class="option-label">Qty</span>
+                  <div class="qty-stepper" role="group" aria-label="Quantity for Bhor Blend">
+                    <button type="button" class="qty-btn" data-qty-change="-1" aria-label="Decrease quantity">&minus;</button>
+                    <input type="number" class="qty-input" value="1" min="1" max="10" aria-label="Quantity" readonly />
+                    <button type="button" class="qty-btn" data-qty-change="1" aria-label="Increase quantity">+</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="roast-footer">
+                <p class="price"><strong>&#8377;549</strong> <span>/ 250g</span></p>
+                <button type="button" class="btn btn--primary btn--cart">Add to Cart</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 2: Saanjh Reserve -->
+          <article class="roast-card" data-product-id="saanjh-reserve" data-product-name="Saanjh Reserve" data-product-price="649" data-product-img="assets/roast-ember.jpg">
+            <div class="roast-media">
+              <img
+                src="assets/roast-ember.jpg"
+                alt="Saanjh Reserve deep espresso matte coffee bag beside dark chocolate and toasted almonds"
+                class="roast-image"
+              />
+            </div>
+            <div class="roast-body">
+              <div class="roast-meta">
+                <span class="badge badge--accent">Bestseller</span>
+                <span class="roast-origin">Coorg &middot; Wayanad</span>
+              </div>
+              <h3 class="card-title">Saanjh Reserve</h3>
+
+              <div class="roast-level" aria-label="Roast level 4 out of 5, medium-dark">
+                <span class="roast-level-label">Roast</span>
+                <span class="roast-pips" aria-hidden="true">
+                  <span class="pip is-filled"></span>
+                  <span class="pip is-filled"></span>
+                  <span class="pip is-filled"></span>
+                  <span class="pip is-filled"></span>
+                  <span class="pip"></span>
+                </span>
+                <span class="roast-level-text">4 / 5</span>
+              </div>
+
+              <p class="card-text">
+                Full-bodied and comforting with velvety cocoa depth that shines
+                black, as classic filter kaapi, or with steamed milk.
+              </p>
+              <ul class="notes-list" aria-label="Tasting notes">
+                <li>Dark Cocoa</li>
+                <li>Almond</li>
+                <li>Fig</li>
+              </ul>
+
+              <div class="product-options">
+                <div class="option-group option-group--grind">
+                  <label for="grind-saanjh" class="option-label">Grind Size</label>
+                  <select id="grind-saanjh" class="option-select">
+                    <option value="Whole Bean">Whole Bean</option>
+                    <option value="Fine">Fine (Espresso / Filter)</option>
+                    <option value="Medium">Medium (Pour-Over / Drip)</option>
+                    <option value="Coarse">Coarse (French Press)</option>
+                  </select>
+                </div>
+
+                <div class="option-group">
+                  <span class="option-label">Qty</span>
+                  <div class="qty-stepper" role="group" aria-label="Quantity for Saanjh Reserve">
+                    <button type="button" class="qty-btn" data-qty-change="-1" aria-label="Decrease quantity">&minus;</button>
+                    <input type="number" class="qty-input" value="1" min="1" max="10" aria-label="Quantity" readonly />
+                    <button type="button" class="qty-btn" data-qty-change="1" aria-label="Increase quantity">+</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="roast-footer">
+                <p class="price"><strong>&#8377;649</strong> <span>/ 250g</span></p>
+                <button type="button" class="btn btn--primary btn--cart">Add to Cart</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 3: Raat Decaf -->
+          <article class="roast-card" data-product-id="raat-decaf" data-product-name="Raat Decaf" data-product-price="499" data-product-img="assets/roast-nocturne.jpg">
+            <div class="roast-media">
+              <img
+                src="assets/roast-nocturne.jpg"
+                alt="Raat Decaf muted terracotta coffee bag next to dried orange peel and ceramic scoop"
+                class="roast-image"
+              />
+            </div>
+            <div class="roast-body">
+              <div class="roast-meta">
+                <span class="badge badge--sage">Swiss Water Decaf</span>
+                <span class="roast-origin">Araku Valley, AP</span>
+              </div>
+              <h3 class="card-title">Raat Decaf</h3>
+
+              <div class="roast-level" aria-label="Roast level 3 out of 5, medium">
+                <span class="roast-level-label">Roast</span>
+                <span class="roast-pips" aria-hidden="true">
+                  <span class="pip is-filled"></span>
+                  <span class="pip is-filled"></span>
+                  <span class="pip is-filled"></span>
+                  <span class="pip"></span>
+                  <span class="pip"></span>
+                </span>
+                <span class="roast-level-text">3 / 5</span>
+              </div>
+
+              <p class="card-text">
+                Naturally decaffeinated without solvents so you can savor a warm,
+                citrus-kissed cup late into the evening.
+              </p>
+              <ul class="notes-list" aria-label="Tasting notes">
+                <li>Caramel</li>
+                <li>Orange Zest</li>
+                <li>Malt</li>
+              </ul>
+
+              <div class="product-options">
+                <div class="option-group option-group--grind">
+                  <label for="grind-raat" class="option-label">Grind Size</label>
+                  <select id="grind-raat" class="option-select">
+                    <option value="Whole Bean">Whole Bean</option>
+                    <option value="Fine">Fine (Espresso / Filter)</option>
+                    <option value="Medium">Medium (Pour-Over / Drip)</option>
+                    <option value="Coarse">Coarse (French Press)</option>
+                  </select>
+                </div>
+
+                <div class="option-group">
+                  <span class="option-label">Qty</span>
+                  <div class="qty-stepper" role="group" aria-label="Quantity for Raat Decaf">
+                    <button type="button" class="qty-btn" data-qty-change="-1" aria-label="Decrease quantity">&minus;</button>
+                    <input type="number" class="qty-input" value="1" min="1" max="10" aria-label="Quantity" readonly />
+                    <button type="button" class="qty-btn" data-qty-change="1" aria-label="Increase quantity">+</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="roast-footer">
+                <p class="price"><strong>&#8377;499</strong> <span>/ 250g</span></p>
+                <button type="button" class="btn btn--primary btn--cart">Add to Cart</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Content Section 3: About / Our Story + Milestone Timeline -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-media">
+            <img
+              src="assets/about-roastery.jpg"
+              alt="Freshly roasted coffee beans cooling inside a brass and cast-iron drum roaster tray in golden light"
+              class="about-image"
+            />
+          </div>
+
+          <div class="about-content">
+            <p class="eyebrow">Our Story</p>
+            <h2 class="section-title">Started in Indiranagar, built on patience.</h2>
+            <p class="card-text about-lead">
+              Subah began in 2019 with a single refurbished roaster, three jute
+              sacks of Chikmagalur coffee, and a simple conviction: the first ritual
+              of the day—whether a brass filter davara or a V60—deserves intention.
+            </p>
+            <p class="card-text">
+              Today our team of six cuppers, roasters, and packers works alongside
+              family-run estates across five Indian coffee belts, celebrating
+              distinct monsooned and shade-grown microclimates.
+            </p>
+
+            <ul class="principles-list">
+              <li>
+                <span class="principle-title">100% Compostable Packaging</span>
+                <span class="principle-desc">Plant-based bags, water-based inks, zero foil liners.</span>
+              </li>
+              <li>
+                <span class="principle-title">Transparent Estate Pricing</span>
+                <span class="principle-desc">Published farm-gate prices in &#8377; for every single harvest we buy.</span>
+              </li>
+              <li>
+                <span class="principle-title">Roasted to Order</span>
+                <span class="principle-desc">Never warehoused—every order is packed fresh from the cooling tray.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Visual Milestone Timeline -->
+        <div class="timeline-wrap" aria-label="Subah journey milestones">
+          <ol class="timeline">
+            <li class="timeline-item">
+              <span class="timeline-year">2019</span>
+              <h3 class="timeline-title">First Roast</h3>
+              <p class="timeline-desc">Subah started in Indiranagar with one small drum roaster and local deliveries.</p>
+            </li>
+            <li class="timeline-item">
+              <span class="timeline-year">2021</span>
+              <h3 class="timeline-title">Estate Partnerships</h3>
+              <p class="timeline-desc">Expanded direct-trade relationships across Chikmagalur, Coorg, and Wayanad.</p>
+            </li>
+            <li class="timeline-item">
+              <span class="timeline-year">2023</span>
+              <h3 class="timeline-title">Seasonal Collections</h3>
+              <p class="timeline-desc">Introduced limited micro-lot harvests and solvent-free decaf roasting.</p>
+            </li>
+            <li class="timeline-item">
+              <span class="timeline-year">2026</span>
+              <h3 class="timeline-title">Across India</h3>
+              <p class="timeline-desc">Serving over 3,200 home brewers nationwide within 48 hours of roasting.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Content Section 4: Testimonials -->
+    <section id="stories" class="section section--sand">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Morning Notes</p>
+          <h2 class="section-title">Loved by home brewers.</h2>
+          <p class="section-desc">
+            A few words from the people across India who start their mornings with Subah.
+          </p>
+        </div>
+
+        <div class="testimonials-grid">
+          <blockquote class="quote-card">
+            <p class="quote-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+            <p class="quote-text">
+              &ldquo;Bhor Blend completely replaced our caf&eacute; runs. The aroma when I
+              grind the beans at 6:30&nbsp;AM is sweet and bright every single bag.&rdquo;
+            </p>
+            <footer class="quote-author">
+              <strong class="author-name">Ananya S.</strong>
+              <span class="author-meta">Mumbai, MH &middot; Bhor Blend</span>
+            </footer>
+          </blockquote>
+
+          <blockquote class="quote-card">
+            <p class="quote-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+            <p class="quote-text">
+              &ldquo;Saanjh Reserve makes the richest morning decoction I have brewed
+              at home. Knowing it was roasted two days before reaching me makes a real difference.&rdquo;
+            </p>
+            <footer class="quote-author">
+              <strong class="author-name">Rohan M.</strong>
+              <span class="author-meta">Bengaluru, KA &middot; Saanjh Reserve</span>
+            </footer>
+          </blockquote>
+
+          <blockquote class="quote-card">
+            <p class="quote-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+            <p class="quote-text">
+              &ldquo;Finally a decaf that tastes like real specialty coffee. Raat
+              Decaf is my favorite companion after dinner with a book.&rdquo;
+            </p>
+            <footer class="quote-author">
+              <strong class="author-name">Kavya N.</strong>
+              <span class="author-meta">Chennai, TN &middot; Raat Decaf</span>
+            </footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- Call-to-Action Banner -->
+    <section id="subscribe" class="section cta-section">
+      <div class="container">
+        <div class="cta-banner">
+          <div class="cta-copy">
+            <p class="eyebrow eyebrow--light">Weekly Dispatch</p>
+            <h2 class="cta-title">Freshly roasted, delivered on your rhythm.</h2>
+            <p class="cta-subtitle">
+              Join our morning list for &#8377;150 off your first bag, early harvest
+              drops, and simple pour-over &amp; filter brew guides. Skip or cancel anytime.
+            </p>
+          </div>
+
+          <!-- To connect a real email backend later, set action="https://formspree.io/f/YOUR_FORM_ID" and method="POST" -->
+          <form class="cta-form" id="newsletter-form" action="#" method="post" novalidate>
+            <div class="cta-form-row">
+              <label for="email-input" class="sr-only">Email address</label>
+              <input
+                id="email-input"
+                name="email"
+                type="email"
+                class="cta-input"
+                placeholder="you@domain.in"
+                autocomplete="email"
+                required
+              />
+              <button type="submit" class="btn btn--primary cta-submit">Join the List</button>
+            </div>
+            <p class="cta-feedback" id="newsletter-feedback" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#top" class="brand brand--light">
+          <svg class="brand-mark" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <circle cx="14" cy="14" r="12" stroke="currentColor" stroke-width="1.5" />
+            <path d="M5 17.5C8.5 14 19.5 14 23 17.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            <circle cx="14" cy="10.5" r="3" fill="currentColor" />
+          </svg>
+          <span class="brand-name">SUBAH</span>
+        </a>
+        <p class="footer-text">
+          Small-batch Indian specialty coffee roasted with patience and shipped
+          fresh from Indiranagar, Bengaluru.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Explore</h3>
+        <ul class="footer-links">
+          <li><a href="#craft">Our Craft</a></li>
+          <li><a href="#roasts">Signature Roasts</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#stories">Customer Stories</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Policies</h3>
+        <ul class="footer-links">
+          <li><button type="button" class="footer-policy-btn" data-policy="privacy">Privacy Policy</button></li>
+          <li><button type="button" class="footer-policy-btn" data-policy="terms">Terms &amp; Conditions</button></li>
+          <li><button type="button" class="footer-policy-btn" data-policy="shipping">Shipping &amp; Delivery</button></li>
+          <li><button type="button" class="footer-policy-btn" data-policy="refunds">Refund &amp; Cancellation</button></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Contact &amp; Follow</h3>
+        <ul class="footer-links">
+          <!-- Replace with your live business email and social handles before publishing -->
+          <li><a href="mailto:hello@subahcoffee.in">hello@subahcoffee.in</a></li>
+          <li><a href="tel:+919845001234">+91 98450 01234</a></li>
+          <li>12th Main, Indiranagar, Bengaluru</li>
+          <li class="social-row">
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">Instagram</a>
+            <span aria-hidden="true">&middot;</span>
+            <a href="https://open.spotify.com/" target="_blank" rel="noopener noreferrer" aria-label="Spotify">Spotify</a>
+            <span aria-hidden="true">&middot;</span>
+            <a href="https://www.pinterest.com/" target="_blank" rel="noopener noreferrer" aria-label="Pinterest">Pinterest</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Subah Coffee Roasters. All rights reserved.</p>
+      <p>Roasted in Bengaluru &middot; Shipped Fresh Across India</p>
+    </div>
+  </footer>
+
+  <!-- Slide-Over Shopping Cart Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside
+    class="cart-drawer"
+    id="cart-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="cart-drawer-title"
+    hidden
+  >
+    <div class="drawer-header">
+      <h2 id="cart-drawer-title" class="drawer-title">Your Cart</h2>
+      <button type="button" class="drawer-close" id="cart-close" aria-label="Close shopping cart">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="drawer-body" id="cart-items">
+      <p class="cart-empty">Your cart is empty. Pick a roast and grind size to get started.</p>
+    </div>
+
+    <div class="drawer-footer">
+      <div class="cart-subtotal-row">
+        <span>Subtotal</span>
+        <strong id="cart-subtotal">&#8377;0</strong>
+      </div>
+      <p class="cart-note">Free delivery across India on orders above &#8377;999.</p>
+      <button type="button" class="btn btn--primary btn--full" id="checkout-btn" disabled>
+        Proceed to Checkout
+      </button>
+      <p class="checkout-status" id="checkout-status" role="status" aria-live="polite"></p>
+    </div>
+  </aside>
+
+  <!-- Policy Info Dialog -->
+  <dialog class="policy-dialog" id="policy-dialog" aria-labelledby="policy-dialog-title">
+    <div class="policy-dialog-head">
+      <h2 id="policy-dialog-title" class="drawer-title">Policy</h2>
+      <button type="button" class="drawer-close" id="policy-close" aria-label="Close policy dialog">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+    <p id="policy-dialog-body" class="policy-dialog-body"></p>
+  </dialog>
+</body>
+</html>
