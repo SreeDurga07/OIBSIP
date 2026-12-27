@@ -1,0 +1,1787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="T. Sree Durga — Computer Science Student (2024–2028) at Aditya College of Engineering and Technology (9.1 CGPA). Railway Asset Management System Intern." />
+  <title>T. Sree Durga — Computer Science Student Portfolio</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans (UI/Headings) & JetBrains Mono (Metrics/Tags) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ========================================================================
+       1. Design Tokens & Base Reset (Linear / Vercel-Inspired Light System)
+       ======================================================================== */
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-subtle: #F1F5F9;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --accent: #2563EB;
+      --accent-hover: #1D4ED8;
+      --accent-soft: #EFF6FF;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --success: #16A34A;
+      --success-soft: #F0FDF4;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.07), 0 4px 10px -4px rgba(15, 23, 42, 0.04);
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --nav-height: 70px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--nav-height) + 16px);
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* ========================================================================
+       2. Sticky Header & Navigation
+       ======================================================================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: var(--nav-height);
+      background: rgba(248, 250, 252, 0.86);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--text-primary), var(--accent));
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding: 0.45rem 0.75rem;
+      border-radius: var(--radius-sm);
+      transition: color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--accent);
+      background-color: var(--accent-soft);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .mobile-toggle {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-primary);
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mobile-menu {
+      display: none;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0.85rem 1.25rem 1.25rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .mobile-menu.open {
+      display: block;
+    }
+
+    .mobile-menu a {
+      display: block;
+      padding: 0.7rem 0.75rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      border-radius: var(--radius-sm);
+    }
+
+    .mobile-menu a:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* ========================================================================
+       3. Reusable Buttons
+       ======================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.65rem 1.15rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, color 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+      box-shadow: 0 1px 2px rgba(37, 99, 235, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text-primary);
+      border-color: var(--border);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-subtle);
+    }
+
+    .btn-sm {
+      padding: 0.48rem 0.85rem;
+      font-size: 0.82rem;
+    }
+
+    /* ========================================================================
+       4. Hero Section & Metric Strip
+       ======================================================================== */
+    .hero {
+      padding: 3.75rem 0 2.5rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 0.85fr;
+      gap: 2.25rem;
+      align-items: center;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.36rem 0.85rem;
+      border-radius: 999px;
+      background: var(--success-soft);
+      border: 1px solid #BBF7D0;
+      color: #166534;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 1.15rem;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.18);
+    }
+
+    .hero-headline {
+      font-size: clamp(2.1rem, 4.2vw, 3.15rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+      margin-bottom: 0.55rem;
+    }
+
+    .hero-role-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .hero-subheadline {
+      font-size: 1.04rem;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin-bottom: 1.65rem;
+    }
+
+    .hero-subheadline strong {
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+    }
+
+    /* Executive Monogram Card */
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent), #60A5FA);
+    }
+
+    .avatar-circle {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 1.15rem;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 55%, #2563EB 100%);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      box-shadow: 0 12px 24px -8px rgba(37, 99, 235, 0.35);
+    }
+
+    .hero-card-name {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 0.2rem;
+    }
+
+    .hero-card-role {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .hero-card-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+    }
+
+    /* 4-Column Metric Strip */
+    .metric-strip {
+      margin-top: 2.5rem;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+
+    .metric-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.1rem 1.2rem;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .metric-value {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.2rem;
+    }
+
+    .metric-label {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    /* ========================================================================
+       5. Section Layout & Cards
+       ======================================================================== */
+    .section {
+      padding: 3.5rem 0;
+    }
+
+    .section-header {
+      margin-bottom: 1.85rem;
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.5rem, 2.5vw, 1.95rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      margin-bottom: 0.35rem;
+    }
+
+    .section-subtitle {
+      font-size: 0.96rem;
+      color: var(--text-secondary);
+      max-width: 640px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.6rem;
+      box-shadow: var(--shadow-xs);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* ========================================================================
+       6. About & Education
+       ======================================================================== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 1.25rem;
+      align-items: stretch;
+    }
+
+    .about-narrative {
+      font-size: 0.98rem;
+      color: var(--text-secondary);
+      line-height: 1.75;
+    }
+
+    .about-narrative strong {
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    .edu-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .edu-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+    }
+
+    .cgpa-badge {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.32rem 0.7rem;
+      border-radius: 999px;
+      background: var(--success-soft);
+      color: #166534;
+      border: 1px solid #BBF7D0;
+    }
+
+    .edu-degree {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 0.25rem;
+    }
+
+    .edu-school {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .edu-meta {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    /* ========================================================================
+       7. Experience Timeline (Railway Internship)
+       ======================================================================== */
+    .timeline {
+      position: relative;
+      padding-left: 1.5rem;
+      border-left: 2px solid var(--border);
+    }
+
+    .timeline-card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .timeline-card::before {
+      content: "";
+      position: absolute;
+      left: calc(-1.5rem - 7px);
+      top: 1.85rem;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid var(--bg);
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+
+    .exp-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .exp-role {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .exp-org {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .exp-tag {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+
+    .exp-bullets {
+      list-style: none;
+      display: grid;
+      gap: 0.65rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .exp-bullets li {
+      position: relative;
+      padding-left: 1.15rem;
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+    }
+
+    .exp-bullets li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.62rem;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .tech-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .tech-pill {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.28rem 0.65rem;
+      border-radius: 6px;
+      background: var(--surface-subtle);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+    }
+
+    /* ========================================================================
+       8. Skills Matrix (4-Category Scannable Grid)
+       ======================================================================== */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.15rem;
+    }
+
+    .skill-cat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.45rem;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .skill-cat-header {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      margin-bottom: 1rem;
+    }
+
+    .skill-cat-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .skill-cat-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .skill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .skill-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.4rem 0.75rem;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .chip-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* ========================================================================
+       9. Featured Projects (Case-Study Cards)
+       ======================================================================== */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.65rem;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-xs);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
+    }
+
+    .project-top {
+      margin-bottom: 0.8rem;
+    }
+
+    .project-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .project-badge.flagship {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid #BFDBFE;
+    }
+
+    .project-badge.secondary {
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+
+    .project-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 0.85rem;
+    }
+
+    .case-study-block {
+      display: grid;
+      gap: 0.65rem;
+      margin-bottom: 1.2rem;
+      flex-grow: 1;
+    }
+
+    .case-row {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .case-label {
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .project-footer {
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    /* ========================================================================
+       9.5 Certifications Grid
+       ======================================================================== */
+    .certs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.15rem;
+    }
+
+    .cert-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      box-shadow: var(--shadow-xs);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .cert-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .cert-issuer {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+    }
+
+    .cert-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.35;
+    }
+
+    .cert-desc {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    /* ========================================================================
+       10. Contact Section & Toast Notification
+       ======================================================================== */
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .contact-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .contact-desc {
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.25rem;
+    }
+
+    .email-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .email-link {
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.55rem 0.9rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid #BFDBFE;
+      word-break: break-all;
+    }
+
+    .social-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .contact-meta-list {
+      display: grid;
+      gap: 0.85rem;
+      padding: 1.25rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    .contact-meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .contact-meta-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .contact-meta-value {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 0.75rem;
+      margin-top: 0.25rem;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 0.6rem 0.85rem;
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      color: var(--text-primary);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .form-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    textarea.form-input {
+      resize: vertical;
+      min-height: 82px;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 200;
+      background: var(--text-primary);
+      color: #FFFFFF;
+      padding: 0.75rem 1.15rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ========================================================================
+       11. Footer
+       ======================================================================== */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 1.75rem 0;
+      margin-top: 1.5rem;
+      background: var(--surface);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .footer-text {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    /* ========================================================================
+       12. Subtle Scroll Reveal Animation
+       ======================================================================== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ========================================================================
+       13. Responsive Breakpoints
+       ======================================================================== */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .about-grid,
+      .projects-grid,
+      .certs-grid,
+      .contact-card {
+        grid-template-columns: 1fr;
+      }
+
+      .metric-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links,
+      .nav-actions .btn-print {
+        display: none;
+      }
+
+      .mobile-toggle {
+        display: inline-flex;
+      }
+
+      .hero {
+        padding: 2.5rem 0 2rem;
+      }
+
+      .section {
+        padding: 2.5rem 0;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .metric-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-card {
+        padding: 1.35rem;
+      }
+    }
+
+    /* ========================================================================
+       14. Print / Save Resume Styling (@media print)
+       ======================================================================== */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        font-size: 11pt;
+      }
+
+      .navbar,
+      .mobile-menu,
+      .hero-actions,
+      .toast,
+      .back-to-top,
+      .btn-copy,
+      .btn-print {
+        display: none !important;
+      }
+
+      .section {
+        padding: 1rem 0 !important;
+        break-inside: avoid;
+      }
+
+      .hero {
+        padding: 1rem 0 !important;
+      }
+
+      .card,
+      .hero-card,
+      .metric-item,
+      .timeline-card,
+      .skill-cat-card,
+      .project-card,
+      .cert-card,
+      .contact-card {
+        box-shadow: none !important;
+        border: 1px solid #CBD5E1 !important;
+        break-inside: avoid;
+      }
+
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+
+  <!-- ========================================================================
+       1. Sticky Navigation Bar
+       ======================================================================== -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="T. Sree Durga Home">
+        <span class="brand-mark">SD</span>
+        <span>T. Sree Durga</span>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#certifications">Certifications</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-secondary btn-sm btn-print" id="printResumeBtn" title="Print or Save as PDF Résumé">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          Print / Save Resume
+        </button>
+
+        <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#about">👋 About &amp; Education</a>
+      <a href="#experience">💼 Experience</a>
+      <a href="#skills">🛠️ Skills</a>
+      <a href="#projects">🚀 Projects</a>
+      <a href="#certifications">🏆 Certifications</a>
+      <a href="#contact">📬 Contact</a>
+      <a href="#top" id="mobilePrintLink">🖨️ Print / Save Resume</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================================================================
+         2. Hero Section & 4-Column Metric Strip
+         ====================================================================== -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <div class="status-pill">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span>Open to Internships &amp; Opportunities &bull; Class of 2028</span>
+            </div>
+
+            <h1 class="hero-headline">T. Sree Durga</h1>
+            <p class="hero-role-badge">🎓 COMPUTER SCIENCE STUDENT</p>
+
+            <p class="hero-subheadline">
+              High-achieving Computer Science undergraduate (<strong>9.1 CGPA</strong>, 2024 &ndash; 2028) at <strong>Aditya College of Engineering and Technology</strong> with hands-on industry experience completing a <strong>Railway Internship</strong> on an Asset Management System using Python, PostgreSQL, HTML5, and CSS3.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#projects" class="btn btn-primary">
+                View Projects
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+              <a href="https://github.com/SreeDurga07/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                </svg>
+                GitHub
+              </a>
+              <a href="https://leetcode.com/u/SreeDurga07/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+                LeetCode
+              </a>
+              <a href="#contact" class="btn btn-secondary">Contact Me</a>
+            </div>
+          </div>
+
+          <!-- Executive Monogram / Avatar Card -->
+          <div class="hero-card">
+            <div class="avatar-circle" aria-label="T. Sree Durga Monogram">SD</div>
+            <h2 class="hero-card-name">T. Sree Durga</h2>
+            <p class="hero-card-role">B.Tech Computer Science &bull; 2024 &ndash; 2028</p>
+            <span class="hero-card-badge">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              Recruiter-Ready Profile
+            </span>
+          </div>
+        </div>
+
+        <!-- 4-Column Scannable Metric Strip -->
+        <div class="metric-strip">
+          <div class="metric-item">
+            <div class="metric-value">📊 9.1 / 10.0</div>
+            <div class="metric-label">Academic CGPA</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-value">📅 2024 &ndash; 2028</div>
+            <div class="metric-label">B.Tech Computer Science</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-value">🚂 Railway Internship</div>
+            <div class="metric-label">Asset Management System</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-value">🏆 5+ Certifications</div>
+            <div class="metric-label">AI, Android &amp; Industry</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. About & Education Section
+         ====================================================================== -->
+    <section class="section reveal" id="about">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">01 / Profile</span>
+          <h2 class="section-title">👋 About &amp; Education</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="card">
+            <p class="about-narrative">
+              I am <strong>T. Sree Durga</strong>, a dedicated <strong>Computer Science student (2024 &ndash; 2028)</strong> at <strong>Aditya College of Engineering and Technology</strong> with a <strong>9.1 CGPA</strong>. I completed a <strong>Railway Internship</strong> where I developed an Asset Management System using Python, PostgreSQL, HTML5, and CSS3. With a strong foundation in Java, Python, relational and NoSQL databases, and continuous learning in AI and software development, I am passionate about building clean, dependable software that solves practical operational challenges.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="edu-header">
+              <div class="edu-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                  <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                </svg>
+              </div>
+              <span class="cgpa-badge">🎓 CGPA: 9.1 / 10.0</span>
+            </div>
+            <p class="edu-degree">B.Tech in Computer Science &bull; 2024 &ndash; 2028</p>
+            <h3 class="edu-school">🏫 Aditya College of Engineering and Technology</h3>
+            <p class="edu-meta">Consistent top-tier academic performance with focus on Object-Oriented Programming, Data Structures &amp; Algorithms, Database Management Systems, and Web Development.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. Experience Section (Railway Internship Timeline)
+         ====================================================================== -->
+    <section class="section reveal" id="experience">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">02 / Experience</span>
+          <h2 class="section-title">💼 Industry Internship</h2>
+          <p class="section-subtitle">Hands-on software engineering experience delivering a database-backed operational system.</p>
+        </div>
+
+        <div class="timeline">
+          <article class="timeline-card">
+            <div class="exp-top">
+              <div>
+                <h3 class="exp-role">🚂 Software Engineering Intern &mdash; Railway Asset Management System</h3>
+                <p class="exp-org">Railway Internship Program</p>
+              </div>
+              <span class="exp-tag">Completed Internship</span>
+            </div>
+
+            <ul class="exp-bullets">
+              <li>Engineered core backend workflows in <strong>Python</strong> to register, categorize, and track railway operational assets across departments.</li>
+              <li>Designed and integrated a structured <strong>PostgreSQL</strong> relational schema to ensure data integrity, fast querying, and reliable audit trails.</li>
+              <li>Built clean, responsive frontend interfaces using <strong>HTML5</strong> and <strong>CSS3</strong> so staff can search, update, and monitor asset records efficiently.</li>
+              <li>Collaborated on testing and refining CRUD operations to reduce manual record-keeping errors and streamline asset lifecycle visibility.</li>
+            </ul>
+
+            <div class="tech-pills">
+              <span class="tech-pill">Python</span>
+              <span class="tech-pill">PostgreSQL</span>
+              <span class="tech-pill">HTML5</span>
+              <span class="tech-pill">CSS3</span>
+            </div>
+
+            <div class="project-footer">
+              <a href="https://github.com/SreeDurga07/ams-advanced" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                </svg>
+                View Repository (ams-advanced)
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. Technical Skills Matrix (4-Category Scannable Grid)
+         ====================================================================== -->
+    <section class="section reveal" id="skills">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">03 / Capabilities</span>
+          <h2 class="section-title">🛠️ Technical Skills</h2>
+          <p class="section-subtitle">Organized for quick technical screening across programming, web, databases, and development tools.</p>
+        </div>
+
+        <div class="skills-grid">
+          <!-- Category 1: Programming Languages -->
+          <div class="skill-cat-card">
+            <div class="skill-cat-header">
+              <div class="skill-cat-icon" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </div>
+              <h3 class="skill-cat-title">💻 Programming Languages</h3>
+            </div>
+            <div class="skill-list">
+              <span class="skill-chip"><span class="chip-dot"></span>Java</span>
+              <span class="skill-chip"><span class="chip-dot"></span>Python</span>
+              <span class="skill-chip"><span class="chip-dot"></span>LeetCode (DSA)</span>
+            </div>
+          </div>
+
+          <!-- Category 2: Web Technologies -->
+          <div class="skill-cat-card">
+            <div class="skill-cat-header">
+              <div class="skill-cat-icon" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="2" y1="12" x2="22" y2="12"></line>
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                </svg>
+              </div>
+              <h3 class="skill-cat-title">🌐 Web Technologies</h3>
+            </div>
+            <div class="skill-list">
+              <span class="skill-chip"><span class="chip-dot"></span>HTML5</span>
+              <span class="skill-chip"><span class="chip-dot"></span>CSS3</span>
+              <span class="skill-chip"><span class="chip-dot"></span>Responsive Design</span>
+            </div>
+          </div>
+
+          <!-- Category 3: Databases & Productivity -->
+          <div class="skill-cat-card">
+            <div class="skill-cat-header">
+              <div class="skill-cat-icon" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                  <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                  <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                </svg>
+              </div>
+              <h3 class="skill-cat-title">🗄️ Databases &amp; Productivity</h3>
+            </div>
+            <div class="skill-list">
+              <span class="skill-chip"><span class="chip-dot"></span>PostgreSQL</span>
+              <span class="skill-chip"><span class="chip-dot"></span>MongoDB (Basics)</span>
+              <span class="skill-chip"><span class="chip-dot"></span>Microsoft Excel (Shortcuts)</span>
+            </div>
+          </div>
+
+          <!-- Category 4: Development Tools -->
+          <div class="skill-cat-card">
+            <div class="skill-cat-header">
+              <div class="skill-cat-icon" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+                </svg>
+              </div>
+              <h3 class="skill-cat-title">🔧 Development Tools</h3>
+            </div>
+            <div class="skill-list">
+              <span class="skill-chip"><span class="chip-dot"></span>Git</span>
+              <span class="skill-chip"><span class="chip-dot"></span>GitHub</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. Featured Projects Section (Case-Study Cards)
+         ====================================================================== -->
+    <section class="section reveal" id="projects">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">04 / Selected Work</span>
+          <h2 class="section-title">🚀 Featured Projects</h2>
+          <p class="section-subtitle">Case-study highlights structured around problem statements, implementation, and measurable impact.</p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1: Railway Asset Management System -->
+          <article class="project-card">
+            <div class="project-top">
+              <span class="project-badge flagship">Flagship Internship Project</span>
+            </div>
+            <h3 class="project-title">🚂 Railway Asset Management System</h3>
+            <div class="case-study-block">
+              <p class="case-row">
+                <span class="case-label">Problem:</span>
+                Manual tracking of railway equipment and asset lifecycles made auditing slow and error-prone across departments.
+              </p>
+              <p class="case-row">
+                <span class="case-label">Solution &amp; Impact:</span>
+                Engineered a centralized web application with Python backend logic, a normalized PostgreSQL database, and responsive HTML5/CSS3 views to streamline asset registration, categorization, and real-time status lookup.
+              </p>
+            </div>
+            <div class="tech-pills">
+              <span class="tech-pill">Python</span>
+              <span class="tech-pill">PostgreSQL</span>
+              <span class="tech-pill">HTML5</span>
+              <span class="tech-pill">CSS3</span>
+            </div>
+            <div class="project-footer">
+              <a href="https://github.com/SreeDurga07/ams-advanced" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                </svg>
+                View on GitHub
+              </a>
+            </div>
+          </article>
+
+          <!-- Project 2: Personal Developer Portfolio -->
+          <article class="project-card">
+            <div class="project-top">
+              <span class="project-badge secondary">Frontend &amp; UI Engineering</span>
+            </div>
+            <h3 class="project-title">💼 Personal Developer Portfolio</h3>
+            <div class="case-study-block">
+              <p class="case-row">
+                <span class="case-label">Problem:</span>
+                Traditional static résumés often fail to showcase live code repositories, interactive project breakdowns, and coding profiles in one accessible place.
+              </p>
+              <p class="case-row">
+                <span class="case-label">Solution &amp; Impact:</span>
+                Built a responsive, print-ready digital résumé using semantic HTML5, modern CSS3, and vanilla JavaScript featuring smooth-scroll navigation, recruiter metric strips, and clean print-to-PDF styling.
+              </p>
+            </div>
+            <div class="tech-pills">
+              <span class="tech-pill">HTML5</span>
+              <span class="tech-pill">CSS3</span>
+              <span class="tech-pill">Responsive UI</span>
+            </div>
+            <div class="project-footer">
+              <a href="https://github.com/SreeDurga07/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                </svg>
+                GitHub Profile
+              </a>
+            </div>
+          </article>
+
+          <!-- Project 3: Landing Page using HTML & CSS -->
+          <article class="project-card">
+            <div class="project-top">
+              <span class="project-badge secondary">Web Design &amp; Layout</span>
+            </div>
+            <h3 class="project-title">📄 Landing Page using HTML &amp; CSS</h3>
+            <div class="case-study-block">
+              <p class="case-row">
+                <span class="case-label">Problem:</span>
+                Modern web products need a fast-loading, mobile-first landing page that communicates value clearly without heavy external frameworks.
+              </p>
+              <p class="case-row">
+                <span class="case-label">Solution &amp; Impact:</span>
+                Designed and built a clean, responsive landing page using semantic HTML5 and modern CSS3 (Flexbox &amp; Grid), featuring structured hero sections, feature grids, and smooth visual hierarchy across desktop and mobile screens.
+              </p>
+            </div>
+            <div class="tech-pills">
+              <span class="tech-pill">HTML5</span>
+              <span class="tech-pill">CSS3</span>
+              <span class="tech-pill">Flexbox &amp; Grid</span>
+            </div>
+            <div class="project-footer">
+              <a href="https://github.com/SreeDurga07/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                </svg>
+                View on GitHub
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6.5 Certifications Section
+         ====================================================================== -->
+    <section class="section reveal" id="certifications">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">05 / Credentials</span>
+          <h2 class="section-title">🏆 Certifications</h2>
+          <p class="section-subtitle">Verified industry internships, technical workshops, and continuous learning credentials.</p>
+        </div>
+
+        <div class="certs-grid">
+          <article class="cert-card">
+            <span class="cert-issuer">Industry Internship</span>
+            <h3 class="cert-title">🚂 Railway Internship Certificate</h3>
+            <p class="cert-desc">Awarded upon successful completion of the Railway Asset Management System internship using Python, PostgreSQL, HTML5, and CSS3.</p>
+          </article>
+
+          <article class="cert-card">
+            <span class="cert-issuer">IBM SkillsBuild</span>
+            <h3 class="cert-title">🤖 IBM Certifications in Artificial Intelligence and its Basics</h3>
+            <p class="cert-desc">Foundational training in Artificial Intelligence concepts, machine learning principles, and real-world AI applications.</p>
+          </article>
+
+          <article class="cert-card">
+            <span class="cert-issuer">APSSDC Workshop</span>
+            <h3 class="cert-title">📱 APSSDC Certification &ndash; Android Development Workshop</h3>
+            <p class="cert-desc">Hands-on workshop covering mobile application fundamentals, UI layouts, and Android development workflows.</p>
+          </article>
+
+          <article class="cert-card">
+            <span class="cert-issuer">GeeksforGeeks</span>
+            <h3 class="cert-title">📜 GeeksforGeeks &ndash; Learning AI</h3>
+            <p class="cert-desc">Structured coursework strengthening core understanding of Artificial Intelligence fundamentals and problem-solving.</p>
+          </article>
+
+          <article class="cert-card">
+            <span class="cert-issuer">LinkedIn Learning</span>
+            <h3 class="cert-title">💡 LinkedIn Learning Certifications</h3>
+            <p class="cert-desc">Completed professional skill-building courses across software development, programming, and career productivity.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         7. Contact Section
+         ====================================================================== -->
+    <section class="section reveal" id="contact">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">06 / Contact</span>
+          <h2 class="section-title">📬 Get in Touch</h2>
+        </div>
+
+        <div class="contact-card">
+          <div>
+            <h3 class="contact-title">🤝 Let's connect for internships &amp; opportunities</h3>
+            <p class="contact-desc">
+              I am actively seeking software engineering internships and collaborative project opportunities. Feel free to reach out directly via email or explore my code and problem-solving profiles below.
+            </p>
+
+            <div class="email-box">
+              <a href="mailto:sreedurga0701@gmail.com" class="email-link">sreedurga0701@gmail.com</a>
+              <button type="button" class="btn btn-secondary btn-sm btn-copy" id="copyEmailBtn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                Copy Email
+              </button>
+            </div>
+
+            <div class="social-row">
+              <a href="https://github.com/SreeDurga07/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                </svg>
+                GitHub (SreeDurga07)
+              </a>
+              <a href="https://leetcode.com/u/SreeDurga07/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+                LeetCode (SreeDurga07)
+              </a>
+            </div>
+          </div>
+
+          <div class="contact-meta-list">
+            <div class="contact-meta-item">
+              <span class="contact-meta-label">Name</span>
+              <span class="contact-meta-value">T. Sree Durga</span>
+            </div>
+            <div class="contact-meta-item">
+              <span class="contact-meta-label">Education</span>
+              <span class="contact-meta-value">Aditya College of Engineering and Technology (2024 &ndash; 2028)</span>
+            </div>
+            <form class="contact-form" id="contactForm">
+              <input type="text" class="form-input" id="senderName" placeholder="Your Name" required aria-label="Your Name" />
+              <input type="email" class="form-input" id="senderEmail" placeholder="Your Email" required aria-label="Your Email" />
+              <textarea class="form-input" id="senderMessage" placeholder="Write a quick message..." required aria-label="Your Message"></textarea>
+              <button type="submit" class="btn btn-primary btn-sm">Send Message</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       8. Clean Minimal Footer
+       ======================================================================== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p class="footer-text">&copy; <span id="year">2026</span> T. Sree Durga. Built with HTML5 &amp; CSS3.</p>
+      <div class="footer-links">
+        <a href="https://github.com/SreeDurga07/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">GitHub</a>
+        <a href="https://leetcode.com/u/SreeDurga07/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">LeetCode</a>
+        <a href="#top" class="btn btn-secondary btn-sm back-to-top">Back to top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+    <span id="toastText">Copied to clipboard</span>
+  </div>
+
+  <!-- ========================================================================
+       9. Interactive Enhancements (Mobile Menu, Copy Email, Print, Scroll Reveal)
+       ======================================================================== -->
+  <script>
+    (function () {
+      // 1. Mobile Navigation Toggle
+      const mobileToggle = document.getElementById('mobileToggle');
+      const mobileMenu = document.getElementById('mobileMenu');
+
+      if (mobileToggle && mobileMenu) {
+        mobileToggle.addEventListener('click', function () {
+          const isOpen = mobileMenu.classList.toggle('open');
+          mobileToggle.setAttribute('aria-expanded', String(isOpen));
+        });
+
+        mobileMenu.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () {
+            mobileMenu.classList.remove('open');
+            mobileToggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // 2. Print / Save Resume Buttons
+      const printResumeBtn = document.getElementById('printResumeBtn');
+      const mobilePrintLink = document.getElementById('mobilePrintLink');
+
+      if (printResumeBtn) {
+        printResumeBtn.addEventListener('click', function () {
+          window.print();
+        });
+      }
+
+      if (mobilePrintLink) {
+        mobilePrintLink.addEventListener('click', function (e) {
+          e.preventDefault();
+          window.print();
+        });
+      }
+
+      // 3. One-Click Copy Email with Toast Confirmation (iframe-safe)
+      const copyEmailBtn = document.getElementById('copyEmailBtn');
+      const toast = document.getElementById('toast');
+      const toastText = document.getElementById('toastText');
+      let toastTimer = null;
+
+      function showToast(message) {
+        if (!toast || !toastText) return;
+        toastText.textContent = message;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove('show');
+        }, 2600);
+      }
+
+      if (copyEmailBtn) {
+        copyEmailBtn.addEventListener('click', function () {
+          const email = 'sreedurga0701@gmail.com';
+          try {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = email;
+            tempInput.setAttribute('readonly', '');
+            tempInput.style.position = 'fixed';
+            tempInput.style.opacity = '0';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast('Copied sreedurga0701@gmail.com');
+          } catch (err) {
+            showToast('Email: sreedurga0701@gmail.com');
+          }
+        });
+      }
+
+      // 4. Subtle Scroll Reveal Animation
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+
+        revealEls.forEach(function (el) {
+          observer.observe(el);
+        });
+      } else {
+        revealEls.forEach(function (el) {
+          el.classList.add('visible');
+        });
+      }
+
+      // 5. Interactive Contact Form Handler
+      const contactForm = document.getElementById('contactForm');
+      if (contactForm) {
+        contactForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const nameInput = document.getElementById('senderName');
+          const sender = nameInput && nameInput.value.trim() ? nameInput.value.trim() : 'there';
+          showToast('Thanks, ' + sender + '! Message ready for T. Sree Durga.');
+          contactForm.reset();
+        });
+      }
+
+      // 6. Dynamic Footer Year
+      const yearEl = document.getElementById('year');
+      if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+      }
+    })();
+  </script>
+</body>
+</html>
